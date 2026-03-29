@@ -20,7 +20,7 @@
 	<div class="absolute inset-0 bg-linear-to-b from-transparent to-background"></div>
 
 	<!-- Texts -->
-	<div class="relative z-10 flex h-full flex-col items-center justify-center space-y-2">
+	<div class="relative z-10 flex h-full flex-col items-center justify-center gap-y-2">
 		<h1 class="text-5xl font-black">{title}</h1>
 		{#if subtitle}
 			<p>{subtitle}</p>

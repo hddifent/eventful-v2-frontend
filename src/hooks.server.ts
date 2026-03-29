@@ -48,7 +48,7 @@ const handlepath: Handle = async ({ event, resolve }) => {
 		}
 	}
 
-	const protectedRoutes: string[] = [];
+	const protectedRoutes: string[] = ['/account'];
 
 	const accessingProtected = protectedRoutes.some((route) => event.url.pathname.startsWith(route));
 

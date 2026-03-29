@@ -3,7 +3,6 @@
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
-	import * as Avatar from '$lib/components/ui/avatar';
 
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -12,6 +11,7 @@
 	import { i18n } from '$lib/i18n';
 	import IconedLabel from './IconedLabel.svelte';
 	import { languageTag } from '$lib/paraglide/runtime';
+	import ProfileAvatar from './ProfileAvatar.svelte';
 
 	let { user, minimalInfoMode = false } = $props<{
 		user: App.Locals['user'];
@@ -25,39 +25,48 @@
 		label: string;
 		href?: string;
 		onclick?: () => void;
+
+		logout?: boolean;
 	}
 </script>
 
 {#snippet langItem(lang: 'en' | 'th', label: string)}
 	<DropdownMenu.Item>
 		{#snippet child({ props })}
-			<Button
-				variant="ghost"
+			<a
 				href={i18n.route(page.url.pathname)}
 				hreflang={lang}
-				data-sveltekit-reload
+				data-sveltekit-reload={languageTag() !== lang}
 				class="w-full"
-				disabled={languageTag() === lang}
 				{...props}
 			>
 				<div class="w-full text-start">{label}</div>
-			</Button>
+			</a>
 		{/snippet}
 	</DropdownMenu.Item>
 {/snippet}
 
 {#snippet menuItem(data: MenuItem)}
-	<DropdownMenu.Item>
+	{#snippet label()}
+		{#if data.icon}
+			<IconedLabel icon={data.icon} label={data.label} iconSize="lg" labelSize="sm" />
+		{:else}
+			{data.label}
+		{/if}
+	{/snippet}
+	<DropdownMenu.Item class={data.logout ? 'focus:bg-destructive/10' : ''}>
 		{#snippet child({ props })}
-			<Button variant="ghost" href={data.href} onclick={data.onclick} class="w-full" {...props}>
-				<div class="w-full text-start">
-					{#if data.icon}
-						<IconedLabel icon={data.icon} label={data.label} />
-					{:else}
-						{data.label}
-					{/if}
-				</div>
-			</Button>
+			{#if data.logout}
+				<form action="/logout" method="POST" {...props}>
+					<button type="submit" onclick={data.onclick} class="flex w-full items-center">
+						{@render label()}
+					</button>
+				</form>
+			{:else}
+				<a href={data.href} onclick={data.onclick} {...props}>
+					{@render label()}
+				</a>
+			{/if}
 		{/snippet}
 	</DropdownMenu.Item>
 {/snippet}
@@ -88,12 +97,12 @@
 			type="text"
 			placeholder={m.nav_search()}
 			bind:value={searchQuery}
-			class="ml-4 h-10 w-full border-none bg-background px-4 focus-visible:ring-2 focus-visible:ring-secondary"
+			class="ml-4 h-10 w-full border-none bg-background px-4 focus-visible:ring-4 focus-visible:ring-secondary/25"
 		/>
 	</div>
 
 	<!-- RIGHT -->
-	<div class="flex h-full w-fit shrink-0 items-center space-x-2 px-4">
+	<div class="flex h-full w-fit shrink-0 items-center gap-x-2 px-4">
 		<!-- Commons -->
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>
@@ -103,68 +112,51 @@
 					</Button>
 				{/snippet}
 			</DropdownMenu.Trigger>
-			<DropdownMenu.Content class="w-fit min-w-0" align="center">
+			<DropdownMenu.Content class="w-fit min-w-0" align="end">
 				{@render langItem('en', 'English')}
 				{@render langItem('th', 'ภาษาไทย')}
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>
 
 		<!-- Users -->
-		<div>
-			{#if user}
-				<!-- Logged IN -->
-				<DropdownMenu.Root>
-					<DropdownMenu.Trigger>
-						{#snippet child({ props })}
-							<Button
-								size="icon-lg"
-								class="p-0 ring-2 ring-transparent hover:ring-secondary"
-								{...props}
-							>
-								<Avatar.Root class="size-10">
-									<Avatar.Image src={user.pfpUrl} alt={user.displayName} class="object-cover" />
-									<Avatar.Fallback class="bg-secondary text-secondary-foreground">
-										<Icon icon="mdi:account" class="size-6" />
-									</Avatar.Fallback>
-								</Avatar.Root>
-							</Button>
-						{/snippet}
-					</DropdownMenu.Trigger>
-					<DropdownMenu.Content class="w-fit min-w-0" align="end">
-						{@render menuItem({
-							icon: 'mdi:account',
-							label: m.nav_account(),
-							href: '/account'
-						})}
+		{#if user}
+			<!-- Logged IN -->
+			<DropdownMenu.Root>
+				<DropdownMenu.Trigger>
+					{#snippet child({ props })}
+						<Button
+							size="icon-lg"
+							class="p-0 ring-4 ring-transparent hover:ring-secondary/25"
+							{...props}
+						>
+							<ProfileAvatar imgSrc={user.pfpUrl} alt={user.username} />
+						</Button>
+					{/snippet}
+				</DropdownMenu.Trigger>
+				<DropdownMenu.Content class="w-fit min-w-0" align="end">
+					{@render menuItem({
+						icon: 'mdi:account',
+						label: m.nav_account(),
+						href: '/account'
+					})}
 
-						<DropdownMenu.Separator />
+					<DropdownMenu.Separator />
 
-						<form action="/logout" method="POST">
-							<DropdownMenu.Item>
-								{#snippet child({ props })}
-									<Button
-										type="submit"
-										variant="destructive"
-										onclick={async () => {
-											await invalidateAll();
-										}}
-										class="w-full"
-									>
-										<div class="w-full text-start">
-											<IconedLabel icon="mdi:logout" label={m.nav_logout()} />
-										</div>
-									</Button>
-								{/snippet}
-							</DropdownMenu.Item>
-						</form>
-					</DropdownMenu.Content>
-				</DropdownMenu.Root>
-			{:else}
-				<!-- Logged OUT -->
-				<Button variant="secondary" size="lg" href="/login">
-					<IconedLabel icon="mdi:login" label={m.nav_login()} />
-				</Button>
-			{/if}
-		</div>
+					{@render menuItem({
+						icon: 'mdi:logout',
+						label: m.nav_logout(),
+						onclick: async () => {
+							await invalidateAll();
+						},
+						logout: true
+					})}
+				</DropdownMenu.Content>
+			</DropdownMenu.Root>
+		{:else}
+			<!-- Logged OUT -->
+			<Button variant="secondary" size="lg" href="/login">
+				<IconedLabel icon="mdi:login" label={m.nav_login()} />
+			</Button>
+		{/if}
 	</div>
 </nav>

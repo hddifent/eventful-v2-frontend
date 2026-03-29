@@ -3,7 +3,6 @@ import { zod4 } from 'sveltekit-superforms/adapters';
 import { fail, redirect, type Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { registerSchema } from '$lib/schemas/registerSchema';
-import { dev } from '$app/environment';
 
 import * as m from '$lib/paraglide/messages.js';
 import { mapErrorCode } from '$lib/utils/codemapper';

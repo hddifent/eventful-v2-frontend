@@ -22,7 +22,7 @@
 
 <form method="POST" use:enhance>
 	<Card.Root>
-		<Card.Content class="space-y-4">
+		<Card.Content class="gap-y-4">
 			<Form.Field {form} name="email">
 				<Form.Control>
 					{#snippet children({ props })}
@@ -88,7 +88,7 @@
 				<Form.FieldErrors />
 			</Form.Field>
 		</Card.Content>
-		<Card.Footer class="flex-col space-y-2">
+		<Card.Footer class="flex-col gap-y-2">
 			{#if $message}
 				<div class="rounded-full bg-destructive/10 px-4 py-2 text-sm text-destructive">
 					{$message}

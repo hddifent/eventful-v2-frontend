@@ -1,6 +1,5 @@
 <script lang="ts">
 	import * as Card from '$lib/components/ui/card';
-	import AspectRatio from '$lib/components/ui/aspect-ratio/aspect-ratio.svelte';
 	import IconedLabel from './IconedLabel.svelte';
 
 	let { title, subtitle, description, imgSrc } = $props<{

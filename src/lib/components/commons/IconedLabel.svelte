@@ -3,23 +3,23 @@
 
 	export const iconLabelVariants = tv({
 		slots: {
-			base: 'inline-flex items-center justify-center',
+			base: 'items-center justify-center',
 			icon: 'shrink-0',
 			label: ''
 		},
 		variants: {
 			orientation: {
-				horizontal: { base: 'flex-row gap-2' },
+				horizontal: { base: 'flex gap-x-2' },
 				vertical: { base: 'flex-col text-center' }
 			},
 			iconSize: {
-				sm: { icon: 'text-sm' },
-				default: { icon: 'text-base' },
-				lg: { icon: 'text-lg' },
-				xl: { icon: 'text-xl' },
-				'2xl': { icon: 'text-2xl' },
-				'3xl': { icon: 'text-3xl' },
-				'4xl': { icon: 'text-4xl' }
+				sm: { icon: 'size-3.5' },
+				default: { icon: 'size-4' },
+				lg: { icon: 'size-4.5' },
+				xl: { icon: 'size-5' },
+				'2xl': { icon: 'size-6' },
+				'3xl': { icon: 'size-7' },
+				'4xl': { icon: 'size-8' }
 			},
 			labelSize: {
 				sm: { label: 'text-sm' },
