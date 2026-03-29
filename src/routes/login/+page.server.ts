@@ -46,12 +46,12 @@ export const actions: Actions = {
 		}
 
 		const data = await res.json();
-		event.cookies.set('session_token', data.access_token, {
+		event.cookies.set('session_token', data.session_token, {
 			path: '/',
 			httpOnly: true,
 			secure: !dev,
 			sameSite: 'lax',
-			maxAge: 60 * 60 * 24 * 7 // 1 week
+			maxAge: data.session_maxage
 		});
 
 		throw redirect(303, '/');

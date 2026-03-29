@@ -1,7 +1,7 @@
 import * as m from '$lib/paraglide/messages.js';
 
 const codeMap: Record<string, typeof m.dummy> = {
-	INVALID_CREDENTIAL: m.api_code_invalid_cred
+	API_INVALID_CRED: m.api_code_invalid_cred
 };
 
 export const mapErrorCode = (code?: string) => {

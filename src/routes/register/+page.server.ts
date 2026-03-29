@@ -22,12 +22,14 @@ export const actions: Actions = {
 			return fail(400, { form });
 		}
 
+		const { confirmPassword, ...payload } = form.data;
+
 		const res = await event.fetch('/api/users/register', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json'
 			},
-			body: JSON.stringify(form.data)
+			body: JSON.stringify(payload)
 		});
 
 		if (!res.ok) {
