@@ -1,6 +1,5 @@
 <script lang="ts">
 	import banner from '$lib/assets/banner.png';
-	import LoginForm from '$lib/components/commons/forms/LoginForm.svelte';
 	import RegisterForm from '$lib/components/commons/forms/RegisterForm.svelte';
 	import TopCard from '$lib/components/commons/TopCard.svelte';
 
