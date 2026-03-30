@@ -55,7 +55,8 @@ const handlepath: Handle = async ({ event, resolve }) => {
 		/^\/events\/[^/]+\/booth\/[^/]+\/manage/
 	];
 
-	const accessingProtected = protectedRoutes.some((regex) => regex.test(event.url.pathname));
+	const baseUrlPath = i18n.route(event.url.pathname);
+	const accessingProtected = protectedRoutes.some((regex) => regex.test(baseUrlPath));
 
 	if (accessingProtected && !event.locals.user) {
 		throw redirect(303, i18n.resolveRoute('/login', languageTag()));
