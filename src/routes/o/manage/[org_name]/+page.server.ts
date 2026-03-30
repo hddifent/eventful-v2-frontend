@@ -4,10 +4,18 @@ import type { PageServerLoad } from './$types';
 import * as m from '$lib/paraglide/messages.js';
 import { error } from '@sveltejs/kit';
 
+interface APIUserResponse {
+	username: string;
+	user_display_name: string;
+	pfp_url: string;
+}
+
 interface APIResponse {
 	org_unique_name: string;
 	org_display_name: string;
 	pfp_url?: string;
+	org_members_joined: APIUserResponse[];
+	org_members_invited: APIUserResponse[];
 }
 
 export const load: PageServerLoad = async (event) => {
@@ -24,6 +32,7 @@ export const load: PageServerLoad = async (event) => {
 	}
 
 	const data = (await res.json()) as APIResponse;
+	console.log(data);
 
 	return data;
 };

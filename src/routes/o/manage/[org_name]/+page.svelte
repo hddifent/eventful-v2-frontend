@@ -15,6 +15,29 @@
 	const { data }: { data: PageServerData } = $props();
 </script>
 
+{#snippet renderUserList(
+	userList: {
+		username: string;
+		user_display_name: string;
+		pfp_url: string;
+	}[]
+)}
+	{#if userList.length > 0}
+		{#each userList as user (user.username)}
+			<UserBanner
+				top={user.user_display_name}
+				bottom={user.username}
+				imgSrc={user.pfp_url}
+				alt={user.username}
+				href="profile/{user.username}"
+				size="itemized"
+			/>
+		{/each}
+	{:else}
+		<span class="text-foreground/75 italic">None</span>
+	{/if}
+{/snippet}
+
 <div class="p-8">
 	<div class="flex flex-col gap-y-4">
 		<UserBanner
@@ -34,6 +57,24 @@
 			</Tabs.List>
 
 			<div class="flex h-auto w-0 border"></div>
+
+			<Tabs.Content value="Group Members" class="flex flex-col gap-y-4">
+				<div class="flex flex-col gap-y-4">
+					<div class="text-2xl font-bold">
+						Members ({data.org_members_joined.length})
+					</div>
+					{@render renderUserList(data.org_members_joined)}
+				</div>
+
+				<hr class="border" />
+
+				<div class="flex flex-col gap-y-4">
+					<div class="text-2xl font-bold">
+						Invited ({data.org_members_invited.length})
+					</div>
+					{@render renderUserList(data.org_members_invited)}
+				</div>
+			</Tabs.Content>
 		</Tabs.Root>
 	</div>
 </div>

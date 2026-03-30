@@ -36,7 +36,7 @@
 				bottom={org.org_unique_name}
 				imgSrc={org.pfp_url}
 				alt={org.org_unique_name}
-				href="/orgs/{hrefPath}/{org.org_unique_name}"
+				href="{hrefPath}/{org.org_unique_name}"
 				size="itemized"
 			/>
 		{/each}
@@ -66,7 +66,7 @@
 			<div class="flex h-auto w-0 border"></div>
 
 			<Tabs.Content value="My Organizer Groups" class="flex flex-col gap-y-4">
-				<Button href="/orgs/create" class="w-fit">
+				<Button href="/o/create" class="w-fit">
 					<IconedLabel icon="mdi:add" label="Create new Organizer Group" />
 				</Button>
 
@@ -76,7 +76,7 @@
 					<div class="text-2xl font-bold">
 						My Groups ({data.user_orgs_joined.length})
 					</div>
-					{@render renderOrgList(data.user_orgs_joined, 'manage')}
+					{@render renderOrgList(data.user_orgs_joined, '/o/manage')}
 				</div>
 
 				<hr class="border" />
@@ -85,7 +85,7 @@
 					<div class="text-2xl font-bold">
 						Invited ({data.user_orgs_invited.length})
 					</div>
-					{@render renderOrgList(data.user_orgs_invited, 'manage')}
+					{@render renderOrgList(data.user_orgs_invited, '/orgs')}
 				</div>
 			</Tabs.Content>
 		</Tabs.Root>

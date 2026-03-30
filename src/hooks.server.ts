@@ -50,8 +50,8 @@ const handlepath: Handle = async ({ event, resolve }) => {
 
 	const protectedRoutes: RegExp[] = [
 		/^\/account/,
-		/^\/orgs\/create/,
-		/^\/orgs\/manage/,
+		/^\/o\/create/,
+		/^\/o\/manage/,
 		/^\/events\/[^/]+\/booth\/[^/]+\/manage/
 	];
 
