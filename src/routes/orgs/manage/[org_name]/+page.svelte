@@ -15,7 +15,7 @@
 	const { data }: { data: PageServerData } = $props();
 </script>
 
-<div class="px-8 py-4">
+<div class="p-8">
 	<div class="flex flex-col gap-y-4">
 		<UserBanner
 			top={data.org_display_name}

@@ -9,7 +9,7 @@
 	let { data }: { data: PageServerData } = $props();
 </script>
 
-<TopCard imgSrc={banner} title={m.nav_login()} />
+<TopCard imgSrc={banner} title={m.topcard_register_title()} />
 
 <div class="px-8 py-4">
 	<div class="mx-auto w-1/2 min-w-md">

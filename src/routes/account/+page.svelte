@@ -4,6 +4,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import * as Tabs from '$lib/components/ui/tabs';
 	import * as m from '$lib/paraglide/messages.js';
+	import type { PageServerData } from './$types';
 
 	// TODO: i18n this
 	const browseTabs = [
@@ -17,16 +18,40 @@
 
 	let activeTab: TabId = $state(browseTabs[0]);
 
-	const { data } = $props();
+	const { data }: { data: PageServerData } = $props();
 </script>
 
-<div class="px-8 py-4">
+{#snippet renderOrgList(
+	orgList: {
+		org_unique_name: string;
+		org_display_name: string;
+		pfp_url: string;
+	}[],
+	hrefPath: string
+)}
+	{#if orgList.length > 0}
+		{#each orgList as org (org.org_unique_name)}
+			<UserBanner
+				top={org.org_display_name}
+				bottom={org.org_unique_name}
+				imgSrc={org.pfp_url}
+				alt={org.org_unique_name}
+				href="/orgs/{hrefPath}/{org.org_unique_name}"
+				size="itemized"
+			/>
+		{/each}
+	{:else}
+		<span class="text-foreground/75 italic">None</span>
+	{/if}
+{/snippet}
+
+<div class="p-8">
 	<div class="flex flex-col gap-y-4">
 		<UserBanner
-			top={data.user?.displayName ?? ''}
-			bottom={data.user?.username ?? ''}
-			imgSrc={data.user?.pfpUrl}
-			alt={data.user?.username}
+			top={data.user_display_name ?? ''}
+			bottom={data.username ?? ''}
+			imgSrc={data.pfp_url}
+			alt={data.username}
 		/>
 
 		<hr class="border" />
@@ -47,7 +72,21 @@
 
 				<hr class="border" />
 
-				<div class="text-2xl font-bold">My Groups (0)</div>
+				<div class="flex flex-col gap-y-4">
+					<div class="text-2xl font-bold">
+						My Groups ({data.user_orgs_joined.length})
+					</div>
+					{@render renderOrgList(data.user_orgs_joined, 'manage')}
+				</div>
+
+				<hr class="border" />
+
+				<div class="flex flex-col gap-y-4">
+					<div class="text-2xl font-bold">
+						Invited ({data.user_orgs_invited.length})
+					</div>
+					{@render renderOrgList(data.user_orgs_invited, 'manage')}
+				</div>
 			</Tabs.Content>
 		</Tabs.Root>
 	</div>

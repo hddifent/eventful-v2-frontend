@@ -10,7 +10,7 @@
 		variants: {
 			orientation: {
 				horizontal: { base: 'flex gap-x-2' },
-				vertical: { base: 'flex-col text-center' }
+				vertical: { base: 'flex flex-col text-center' }
 			},
 			iconSize: {
 				sm: { icon: 'size-3.5' },
@@ -18,8 +18,9 @@
 				lg: { icon: 'size-4.5' },
 				xl: { icon: 'size-5' },
 				'2xl': { icon: 'size-6' },
-				'3xl': { icon: 'size-7' },
-				'4xl': { icon: 'size-8' }
+				'3xl': { icon: 'size-7.5' },
+				'4xl': { icon: 'size-8' },
+				'5xl': { icon: 'size-12' }
 			},
 			labelSize: {
 				sm: { label: 'text-sm' },

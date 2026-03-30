@@ -5,13 +5,13 @@
 	let { title, subtitle, description, imgSrc } = $props<{
 		title: string;
 		subtitle: string;
-		description: string;
+		description?: string;
 		imgSrc?: string;
 	}>();
 </script>
 
-<Card.Root class="flex h-full flex-col gap-y-4 py-4">
-	<Card.Header class="px-4">
+<Card.Root class="flex h-full flex-col gap-y-4 pt-4 {description ? 'pb-4' : 'pb-0'}">
+	<Card.Header class="gap-y-2 px-4">
 		<Card.Title class="truncate text-xl font-bold">{title}</Card.Title>
 		<Card.Description class="line-clamp-2 text-primary">{subtitle}</Card.Description>
 	</Card.Header>
@@ -25,7 +25,7 @@
 					<IconedLabel
 						icon="mdi:image-off-outline"
 						label="NO IMAGE"
-						iconSize="4xl"
+						iconSize="5xl"
 						orientation="vertical"
 						class="text-muted-foreground"
 					/>
@@ -34,5 +34,7 @@
 		</div>
 	</Card.Content>
 
-	<Card.Footer class="line-clamp-3 px-4">{description}</Card.Footer>
+	{#if description}
+		<Card.Footer class="line-clamp-3 px-4">{description}</Card.Footer>
+	{/if}
 </Card.Root>
