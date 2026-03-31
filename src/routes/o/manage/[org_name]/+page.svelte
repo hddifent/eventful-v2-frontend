@@ -1,7 +1,10 @@
 <script lang="ts">
+	import OrgInviteMemberForm from '$lib/components/commons/forms/OrgInviteMemberForm.svelte';
 	import IconedLabel from '$lib/components/commons/IconedLabel.svelte';
 	import UserBanner from '$lib/components/commons/UserBanner.svelte';
-	import { Button } from '$lib/components/ui/button';
+	import { Button, buttonVariants } from '$lib/components/ui/button';
+	import * as Dialog from '$lib/components/ui/dialog';
+	import { Input } from '$lib/components/ui/input';
 	import * as Tabs from '$lib/components/ui/tabs';
 	import * as m from '$lib/paraglide/messages.js';
 	import type { PageServerData } from './$types';
@@ -29,7 +32,7 @@
 				bottom={user.username}
 				imgSrc={user.pfp_url}
 				alt={user.username}
-				href="profile/{user.username}"
+				href="/profile/{user.username}"
 				size="itemized"
 			/>
 		{/each}
@@ -41,10 +44,10 @@
 <div class="p-8">
 	<div class="flex flex-col gap-y-4">
 		<UserBanner
-			top={data.org_display_name}
-			bottom={data.org_unique_name}
-			imgSrc={data.pfp_url}
-			alt={data.org_unique_name}
+			top={data.data.org_display_name}
+			bottom={data.data.org_unique_name}
+			imgSrc={data.data.pfp_url}
+			alt={data.data.org_unique_name}
 		/>
 
 		<hr class="border" />
@@ -59,20 +62,38 @@
 			<div class="flex h-auto w-0 border"></div>
 
 			<Tabs.Content value="Group Members" class="flex flex-col gap-y-4">
+				<Dialog.Root>
+					<Dialog.Trigger class="{buttonVariants({ variant: 'default' })} w-fit">
+						<IconedLabel icon="mdi:add" label="Invite users" />
+					</Dialog.Trigger>
+
+					<Dialog.Content>
+						<Dialog.Header>
+							<Dialog.Title>
+								<IconedLabel icon="mdi:add" label="Invite users" class="w-fit font-bold" />
+							</Dialog.Title>
+						</Dialog.Header>
+
+						<OrgInviteMemberForm data={{ form: data.form }} orgName={data.data.org_unique_name} />
+					</Dialog.Content>
+				</Dialog.Root>
+
+				<hr class="border" />
+
 				<div class="flex flex-col gap-y-4">
 					<div class="text-2xl font-bold">
-						Members ({data.org_members_joined.length})
+						Members ({data.data.org_members_joined.length})
 					</div>
-					{@render renderUserList(data.org_members_joined)}
+					{@render renderUserList(data.data.org_members_joined)}
 				</div>
 
 				<hr class="border" />
 
 				<div class="flex flex-col gap-y-4">
 					<div class="text-2xl font-bold">
-						Invited ({data.org_members_invited.length})
+						Invited ({data.data.org_members_invited.length})
 					</div>
-					{@render renderUserList(data.org_members_invited)}
+					{@render renderUserList(data.data.org_members_invited)}
 				</div>
 			</Tabs.Content>
 		</Tabs.Root>
