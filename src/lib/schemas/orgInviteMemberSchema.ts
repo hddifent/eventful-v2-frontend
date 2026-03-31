@@ -5,7 +5,7 @@ import { zUsernameLikeField } from './zUtil';
 
 export const orgInviteMemberSchema = () =>
 	z.object({
-		orgUniqueName: zUsernameLikeField('Group Unique Name'),
+		orgUniqueName: zUsernameLikeField(),
 		username: zUsernameLikeField()
 	});
 
