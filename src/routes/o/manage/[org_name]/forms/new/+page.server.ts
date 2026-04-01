@@ -29,7 +29,7 @@ export const actions: Actions = {
 			}
 		};
 
-		const res = await event.fetch('/api/orgs/form/new', {
+		const res = await event.fetch('/api/orgs/forms/new', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json'

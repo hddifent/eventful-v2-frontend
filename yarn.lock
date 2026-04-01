@@ -812,12 +812,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lucide/svelte@npm:^1.7.0":
-  version: 1.7.0
-  resolution: "@lucide/svelte@npm:1.7.0"
+"@lucide/svelte@npm:^0.577.0":
+  version: 0.577.0
+  resolution: "@lucide/svelte@npm:0.577.0"
   peerDependencies:
     svelte: ^5
-  checksum: 10c0/88cc3bc7ab7dfdd6fc62f3609541bb0f4d11a14413676e973f2c4a325a5575eb622c6a241523fb8a45392ca15ec64a622cba01288671c3cf720505595bb797dd
+  checksum: 10c0/f665586fc0583efa833b07462b309a1dfc7b2fd2233e889031eb2f13bcd3473a07eb146637db31b47535841bbb903b7f7cdd8ba198393dab41070ee90b126342
   languageName: node
   linkType: hard
 
@@ -2816,7 +2816,7 @@ __metadata:
     "@inlang/paraglide-js": "npm:1.11.8"
     "@inlang/paraglide-sveltekit": "npm:0.16.0"
     "@internationalized/date": "npm:^3.12.0"
-    "@lucide/svelte": "npm:^1.7.0"
+    "@lucide/svelte": "npm:^0.577.0"
     "@sveltejs/adapter-auto": "npm:^7.0.0"
     "@sveltejs/kit": "npm:^2.50.2"
     "@sveltejs/vite-plugin-svelte": "npm:^6.2.4"
