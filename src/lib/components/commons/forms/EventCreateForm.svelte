@@ -37,6 +37,7 @@
 	const { form: formData, enhance, message, delayed } = form;
 
 	$formData.orgUniqueName = orgName;
+	$formData.eventTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 	let selectedApplicationStartDate = $state<DateValue | undefined>();
 	let selectedApplicationStartTime = $state<string>('00:00');
@@ -116,6 +117,14 @@
 		<Form.Control>
 			{#snippet children({ props })}
 				<Input {...props} value={$formData.orgUniqueName} type="hidden" />
+			{/snippet}
+		</Form.Control>
+	</Form.Field>
+
+	<Form.Field {form} name="eventTimeZone">
+		<Form.Control>
+			{#snippet children({ props })}
+				<Input {...props} value={$formData.eventTimeZone} type="hidden" />
 			{/snippet}
 		</Form.Control>
 	</Form.Field>

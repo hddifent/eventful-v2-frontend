@@ -18,7 +18,8 @@ export const eventCreateSchema = () =>
 			applicationPeriodStart: z.coerce.date('Invalid date.'),
 			applicationPeriodEnd: z.coerce.date('Invalid date.'),
 			eventDaysStart: z.coerce.date('Invalid date.'),
-			eventDaysEnd: z.coerce.date('Invalid date.')
+			eventDaysEnd: z.coerce.date('Invalid date.'),
+			eventTimeZone: z.string().min(1, 'Timezone is required.')
 		})
 		.superRefine((data, ctx) => {
 			if (data.applicationPeriodStart >= data.applicationPeriodEnd) {

@@ -43,30 +43,30 @@ export const actions: Actions = {
 			return fail(400, { form });
 		}
 
-		console.log(JSON.stringify(form.data));
+		const res = await event.fetch('/api/events/new', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify(form.data)
+		});
 
-		// const res = await event.fetch('/api/orgs/forms/new', {
-		// 	method: 'POST',
-		// 	headers: {
-		// 		'Content-Type': 'application/json'
-		// 	},
-		// 	body: JSON.stringify(payload)
-		// });
+		if (!res.ok) {
+			const errorData = await res.json().catch(() => ({}));
+			const errorCode = errorData.detail?.code || null;
+			const errorMessage =
+				res.status === 422
+					? m.form_422_error()
+					: mapErrorCode(errorCode) || errorData.detail || res.statusText || m.form_500_error();
 
-		// if (!res.ok) {
-		// 	const errorData = await res.json().catch(() => ({}));
-		// 	const errorCode = errorData.detail?.code || null;
-		// 	const errorMessage =
-		// 		res.status === 422
-		// 			? m.form_422_error()
-		// 			: mapErrorCode(errorCode) || errorData.detail || res.statusText || m.form_500_error();
+			return message(form, errorMessage, {
+				// @ts-ignore
+				status: res.status >= 400 && res.status <= 599 ? res.status : 400
+			});
+		}
 
-		// 	return message(form, errorMessage, {
-		// 		// @ts-ignore
-		// 		status: res.status >= 400 && res.status <= 599 ? res.status : 400
-		// 	});
-		// }
+		const data = await res.json();
 
-		// throw redirect(303, `/o/manage/${event.params.org_name}`);
+		throw redirect(303, `/o/manage/${event.params.org_name}/events/edit/${data.event_safe_name}`);
 	}
 };
