@@ -39,7 +39,8 @@
 		alt,
 		href,
 		size = 'banner',
-		type = 'user'
+		type = 'user',
+		showAvatar = true
 	} = $props<{
 		top: string;
 		bottom?: string;
@@ -48,6 +49,7 @@
 		href?: string;
 		size?: UserBannerSize;
 		type?: UserBannerType;
+		showAvatar?: boolean;
 	}>();
 
 	const slots = $derived(userBannerVariants({ size, type }));
@@ -58,13 +60,15 @@
 	<Card.Root class="flex h-full flex-col gap-y-4 {size === 'itemized' ? 'py-4' : ''}">
 		<Card.Content class={size === 'itemized' ? 'px-4' : ''}>
 			<div class="flex items-center gap-x-4">
-				<ProfileAvatar
-					size={slots.profileAvatarSize()}
-					shape={slots.profileAvatarShape()}
-					fallbackIcon={type === 'user' ? 'mdi:account' : 'mdi:image-off-outline'}
-					{imgSrc}
-					{alt}
-				/>
+				{#if showAvatar}
+					<ProfileAvatar
+						size={slots.profileAvatarSize()}
+						shape={slots.profileAvatarShape()}
+						fallbackIcon={type === 'user' ? 'mdi:account' : 'mdi:image-off-outline'}
+						{imgSrc}
+						{alt}
+					/>
+				{/if}
 
 				<div class="flex flex-col {size === 'itemized' ? '' : 'gap-y-2'}">
 					<div class={slots.top()}>{top}</div>

@@ -10,7 +10,13 @@
 	import type { PageServerData } from './$types';
 
 	// TODO: i18n this
-	const browseTabs = ['General', 'Group Members', 'Organized Events', 'Settings'] as const;
+	const browseTabs = [
+		'General',
+		'Group Members',
+		'Organized Events',
+		'Form Templates',
+		'Settings'
+	] as const;
 	type TabId = (typeof browseTabs)[number];
 
 	let activeTab: TabId = $state(browseTabs[0]);
@@ -34,6 +40,28 @@
 				alt={user.username}
 				href="/profile/{user.username}"
 				size="itemized"
+			/>
+		{/each}
+	{:else}
+		<span class="text-foreground/75 italic">None</span>
+	{/if}
+{/snippet}
+
+{#snippet renderFormList(
+	formList: {
+		form_reference_name: string;
+		form_display_name: string;
+	}[]
+)}
+	{#if formList.length > 0}
+		{#each formList as f (f.form_reference_name)}
+			<UserBanner
+				top={f.form_display_name}
+				bottom={f.form_reference_name}
+				alt={f.form_reference_name}
+				size="itemized"
+				type="item"
+				showAvatar={false}
 			/>
 		{/each}
 	{:else}
@@ -94,6 +122,21 @@
 						Invited ({data.data.org_members_invited.length})
 					</div>
 					{@render renderUserList(data.data.org_members_invited)}
+				</div>
+			</Tabs.Content>
+
+			<Tabs.Content value="Form Templates" class="flex flex-col gap-y-4">
+				<Button href="/o/manage/{data.data.org_unique_name}/forms/new" class="w-fit">
+					<IconedLabel icon="mdi:add" label="Create a new Form Template" />
+				</Button>
+
+				<hr class="border" />
+
+				<div class="flex flex-col gap-y-4">
+					<div class="text-2xl font-bold">
+						Forms ({data.data.org_forms.length})
+					</div>
+					{@render renderFormList(data.data.org_forms)}
 				</div>
 			</Tabs.Content>
 		</Tabs.Root>

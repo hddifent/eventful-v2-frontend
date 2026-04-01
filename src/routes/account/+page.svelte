@@ -89,7 +89,7 @@
 
 			<Tabs.Content value="My Organizer Groups" class="flex flex-col gap-y-4">
 				<Button href="/o/create" class="w-fit">
-					<IconedLabel icon="mdi:add" label="Create new Organizer Group" />
+					<IconedLabel icon="mdi:add" label="Create a new Organizer Group" />
 				</Button>
 
 				<hr class="border" />

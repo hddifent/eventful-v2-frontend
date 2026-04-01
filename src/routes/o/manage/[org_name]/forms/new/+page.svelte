@@ -10,7 +10,7 @@
 
 <TopCard
 	imgSrc={banner}
-	title="Create a new Form"
+	title="Create a new Form Template"
 	subtitle="This form will be linked to @{page.params.org_name} Organizer Group."
 />
 

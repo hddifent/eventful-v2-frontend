@@ -22,6 +22,10 @@ interface APIResponse {
 	pfp_url?: string;
 	org_members_joined: APIUserResponse[];
 	org_members_invited: APIUserResponse[];
+	org_forms: {
+		form_reference_name: string;
+		form_display_name: string;
+	}[];
 }
 
 export const load: PageServerLoad = async (event) => {
