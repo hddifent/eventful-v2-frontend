@@ -26,6 +26,11 @@ interface APIResponse {
 		form_reference_name: string;
 		form_display_name: string;
 	}[];
+	org_events: {
+		event_name: string;
+		event_safe_name: string;
+		event_status_show: string;
+	}[];
 }
 
 export const load: PageServerLoad = async (event) => {

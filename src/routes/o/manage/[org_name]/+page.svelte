@@ -47,6 +47,37 @@
 	{/if}
 {/snippet}
 
+{#snippet renderEventList(
+	eventList: {
+		event_name: string;
+		event_safe_name: string;
+		event_status_show: string;
+	}[]
+)}
+	{#if eventList.length > 0}
+		{#each eventList as e (e.event_safe_name)}
+			<div class="relative flex flex-col">
+				<UserBanner
+					top={e.event_name}
+					bottom={e.event_safe_name}
+					alt={e.event_safe_name}
+					size="itemized"
+					type="item"
+					href="/o/manage/{data.data.org_unique_name}/events/edit/{e.event_safe_name}"
+					showAvatar={false}
+				/>
+				<div
+					class="absolute top-1/2 right-4 w-fit -translate-y-1/2 rounded-full bg-secondary px-4 py-2 text-secondary-foreground"
+				>
+					{e.event_status_show}
+				</div>
+			</div>
+		{/each}
+	{:else}
+		<span class="text-foreground/75 italic">None</span>
+	{/if}
+{/snippet}
+
 {#snippet renderFormList(
 	formList: {
 		form_reference_name: string;
@@ -122,6 +153,21 @@
 						Invited ({data.data.org_members_invited.length})
 					</div>
 					{@render renderUserList(data.data.org_members_invited)}
+				</div>
+			</Tabs.Content>
+
+			<Tabs.Content value="Organized Events" class="flex flex-col gap-y-4">
+				<Button href="/o/manage/{data.data.org_unique_name}/events/new" class="w-fit">
+					<IconedLabel icon="mdi:add" label="Create a new Event" />
+				</Button>
+
+				<hr class="border" />
+
+				<div class="flex flex-col gap-y-4">
+					<div class="text-2xl font-bold">
+						Events ({data.data.org_events.length})
+					</div>
+					{@render renderEventList(data.data.org_events)}
 				</div>
 			</Tabs.Content>
 
