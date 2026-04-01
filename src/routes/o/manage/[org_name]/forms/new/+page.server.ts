@@ -21,12 +21,20 @@ export const actions: Actions = {
 			return fail(400, { form });
 		}
 
+		const payload = {
+			orgUniqueName: form.data.orgUniqueName,
+			template: {
+				templateName: form.data.templateName,
+				questions: form.data.questions
+			}
+		};
+
 		const res = await event.fetch('/api/orgs/form/new', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json'
 			},
-			body: JSON.stringify(form.data)
+			body: JSON.stringify(payload)
 		});
 
 		if (!res.ok) {
