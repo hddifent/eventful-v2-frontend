@@ -62,8 +62,6 @@ export const actions: Actions = {
 			body: JSON.stringify(form.data)
 		});
 
-		console.log(form.data);
-
 		if (!res.ok) {
 			const errorData = await res.json().catch(() => ({}));
 			const errorCode = errorData.detail?.code || null;

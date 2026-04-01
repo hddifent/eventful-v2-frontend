@@ -44,6 +44,9 @@
 						<Input {...props} bind:value={$formData.displayName} />
 					{/snippet}
 				</Form.Control>
+				<Form.Description>
+					For security and integrity reasons, we require the display name to also be unique.
+				</Form.Description>
 				<Form.FieldErrors />
 			</Form.Field>
 		</Card.Content>

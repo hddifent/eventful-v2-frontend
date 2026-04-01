@@ -52,6 +52,7 @@
 	"dependencies": {
 		"@fontsource/google-sans": "^5.2.1",
 		"@inlang/paraglide-sveltekit": "0.16.0",
+		"uuid": "^13.0.0",
 		"zod": "^4.3.6"
 	}
 }

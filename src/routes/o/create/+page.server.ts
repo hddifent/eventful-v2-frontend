@@ -45,6 +45,6 @@ export const actions: Actions = {
 
 		const data = await res.json();
 
-		throw redirect(303, `/orgs/manage/${data.org_unique_name}`);
+		throw redirect(303, `/o/manage/${data.org_unique_name}`);
 	}
 };
